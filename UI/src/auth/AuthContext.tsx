@@ -62,7 +62,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [roleLoading, setRoleLoading] = useState(true);
 
   useEffect(() => {
+    let requestCounter = 0;
+
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      const currentRequest = ++requestCounter;
       setFirebaseUser(fbUser);
 
       if (!fbUser) {
@@ -77,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       try {
         const { role, roleData } = await resolveRole(fbUser.uid);
+        if (currentRequest !== requestCounter) return;
         setUser({
           uid: fbUser.uid,
           email: fbUser.email,
@@ -85,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           roleData,
         });
       } catch (err) {
+        if (currentRequest !== requestCounter) return;
         console.error("[AuthContext] role resolution failed:", err);
         setUser({
           uid: fbUser.uid,
@@ -94,7 +99,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           roleData: null,
         });
       } finally {
-        setRoleLoading(false);
+        if (currentRequest === requestCounter) {
+          setRoleLoading(false);
+        }
       }
     });
 

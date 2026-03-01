@@ -53,7 +53,7 @@ export function RoleRoute({ allowedRoles = [], children }: RoleRouteProps) {
             Access Restricted
           </h2>
           <p style={{ color: "var(--warm-500)" }}>
-            Your role (<strong>{user.role}</strong>) does not have permission to view this page.
+            Your role (<strong>{user.role ?? "no role assigned"}</strong>) does not have permission to view this page.
             Contact an Admin to request access.
           </p>
         </div>
