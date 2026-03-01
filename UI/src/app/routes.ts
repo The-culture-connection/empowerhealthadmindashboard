@@ -6,8 +6,13 @@ import { UsersAndRoles } from "./pages/UsersAndRoles";
 import { Analytics } from "./pages/Analytics";
 import { Reports } from "./pages/Reports";
 import { Notifications } from "./pages/Notifications";
+import { Login } from "./pages/Login";
 
 export const router = createBrowserRouter([
+  {
+    path: "/login",
+    Component: Login,
+  },
   {
     path: "/",
     Component: Layout,
